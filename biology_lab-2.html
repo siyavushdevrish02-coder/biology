@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1c17" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>Biology Lab</title>
+<style>
+  :root {
+    --bg: #f0ebe2;
+    --sidebar: #0f1c17;
+    --sidebar-hover: #1a2e26;
+    --sidebar-active: #234035;
+    --paper: #faf7f0;
+    --card: #fffdf8;
+    --ink: #15211c;
+    --muted: #5a6b60;
+    --faint: #8a948c;
+    --green: #1a6b42;
+    --green-hover: #228a55;
+    --green-soft: #e4f2ea;
+    --leaf: #2a8f55;
+    --leaf-light: #7bc99a;
+    --copper: #9a5b32;
+    --line: #ddd3c3;
+    --input: #fffcf7;
+    --danger: #8d3b32;
+    --danger-soft: #f8ecea;
+    --warn: #8a5a28;
+    --nav: #b8c7bb;
+    --nav-active: #f5f2eb;
+    --chip: #f1ebe0;
+    --nucleus: #3d6b8a;
+    --mito: #c47a3a;
+    --chloro: #2f8f4a;
+    --er: #7a6a9a;
+    --golgi: #a86b4a;
+    --font: "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    overflow: hidden;
+  }
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: var(--sidebar);
+    color: var(--nav);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0 22px;
+  }
+  .brand {
+    padding: 0 22px 16px;
+  }
+  .brand h1 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--nav-active);
+    letter-spacing: 0.02em;
+  }
+  .brand .sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: #d4b08a;
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+  }
+  .leaf-line {
+    margin: 8px 22px 14px;
+    height: 1px;
+    background: #2c4034;
+    position: relative;
+  }
+  .leaf-line::before, .leaf-line::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    width: 22px;
+    height: 14px;
+    border: 1.5px solid var(--leaf);
+    border-radius: 50%;
+  }
+  .leaf-line::before { left: 18px; }
+  .leaf-line::after { left: 36px; border-color: var(--leaf-light); }
+  .nav { flex: 1; padding: 0 12px; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 12px 12px 0;
+    cursor: pointer;
+    border-radius: 0;
+    color: var(--nav);
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+    position: relative;
+  }
+  .nav-item .mark {
+    width: 4px;
+    height: 100%;
+    min-height: 40px;
+    background: transparent;
+    margin-right: 8px;
+    border-radius: 0 2px 2px 0;
+  }
+  .nav-item:hover { background: var(--sidebar-hover); color: var(--nav-active); }
+  .nav-item.active {
+    background: var(--sidebar-active);
+    color: var(--nav-active);
+  }
+  .nav-item.active .mark { background: var(--leaf); }
+  .nav-num { opacity: 0.7; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .foot {
+    padding: 0 22px;
+    font-size: 11px;
+    color: #7f9486;
+  }
+  /* Main */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .topbar {
+    padding: 24px 34px 0;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--copper);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .page-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    margin-top: 2px;
+  }
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 14px 34px 0;
+  }
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 34px 40px;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+  .card.paper { background: var(--paper); }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--chip);
+    color: var(--ink);
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: #e7f0e8; }
+  .btn.primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: #f4faf6;
+  }
+  .btn.primary:hover { background: var(--green-hover); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn + .btn { margin-left: 8px; }
+  input[type="text"], input[type="password"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1px solid var(--line);
+    background: var(--input);
+    color: var(--ink);
+    border-radius: 3px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+  }
+  textarea { resize: vertical; min-height: 72px; line-height: 1.45; }
+  label.field {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 12px 0 5px;
+  }
+  /* Overview */
+  .hero {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .hero-text { flex: 1; }
+  .hero-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--copper);
+    letter-spacing: 0.06em;
+  }
+  .hero h2 {
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 10px 0;
+    white-space: pre-line;
+  }
+  .hero p { color: var(--muted); font-size: 15px; max-width: 560px; line-height: 1.5; }
+  .mini-cell {
+    width: 210px;
+    height: 180px;
+    flex-shrink: 0;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stat {
+    padding: 16px 18px;
+  }
+  .stat .t { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+  .stat .v { font-family: var(--serif); font-size: 28px; margin-top: 6px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .muted { color: var(--muted); line-height: 1.45; }
+  .mt { margin-top: 12px; }
+  .mt-sm { margin-top: 8px; }
+  .mt-lg { margin-top: 16px; }
+  /* Library */
+  .tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .tools input { flex: 1; }
+  .tools select { width: 240px; }
+  .term-block {
+    margin-bottom: 8px;
+    padding: 14px 18px;
+  }
+  .term-field {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--copper);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .term-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .term-ex { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .field-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--copper);
+    letter-spacing: 0.08em;
+    margin: 16px 0 6px;
+  }
+  /* Quiz */
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .quiz-head .left { color: var(--copper); letter-spacing: 0.06em; }
+  .quiz-head .right { color: var(--muted); font-weight: 500; }
+  .progress-track {
+    height: 5px;
+    background: var(--chip);
+    margin-top: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .quiz-q {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin: 22px 0 18px;
+    line-height: 1.3;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    margin-bottom: 6px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 15px;
+  }
+  .option:hover { border-color: var(--leaf-light); }
+  .option.selected { background: var(--green-soft); border-color: var(--green); }
+  .option.correct { background: var(--green-soft); border-color: var(--green); }
+  .option.wrong { background: var(--danger-soft); border-color: var(--danger); }
+  .option .dot { color: var(--faint); font-size: 16px; }
+  .option.selected .dot, .option.correct .dot { color: var(--green); }
+  .option.wrong .dot { color: var(--danger); }
+  .feedback { margin-top: 16px; font-size: 16px; font-weight: 600; }
+  .feedback.ok { color: var(--green); }
+  .feedback.bad { color: var(--warn); }
+  .explain { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .quiz-actions { margin-top: 20px; }
+  /* Projects */
+  .split {
+    display: flex;
+    gap: 14px;
+    height: calc(100vh - 160px);
+    min-height: 400px;
+  }
+  .proj-list-wrap {
+    width: 260px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+  }
+  .proj-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    margin-bottom: 12px;
+  }
+  .proj-list li {
+    padding: 10px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+  .proj-list li:hover { background: var(--green-soft); }
+  .proj-list li.active { background: var(--green-soft); font-weight: 600; }
+  .proj-form {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  /* Explorer */
+  .explorer-split {
+    display: flex;
+    gap: 14px;
+    min-height: 480px;
+  }
+  .cell-wrap {
+    flex: 1;
+    background: #eaf5ee;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    position: relative;
+    min-height: 460px;
+  }
+  #cellSvg {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    cursor: pointer;
+  }
+  .org-hit { cursor: pointer; transition: opacity 0.15s; }
+  .org-hit:hover { opacity: 0.85; }
+  .org-hit.selected { filter: brightness(1.08); stroke-width: 3; }
+  .explorer-info {
+    width: 300px;
+    min-width: 280px;
+  }
+  .explorer-info h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin: 16px 0 8px;
+  }
+  /* Chat */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .chip {
+    padding: 8px 12px;
+    background: var(--chip);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .chip:hover { background: #e7f0e8; }
+  .chat-log {
+    height: 320px;
+    overflow-y: auto;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .chat-who {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--copper);
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+  }
+  .chat-who:first-child { margin-top: 0; }
+  .chat-msg { margin: 2px 0 10px; white-space: pre-wrap; }
+  .chat-muted { color: var(--muted); font-style: italic; }
+  .chat-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .chat-row input { flex: 1; }
+  /* Settings */
+  .settings-block { max-width: 640px; }
+  .hidden { display: none !important; }
+  .note { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .count { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .recent-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .recent-line .st {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .recent-line .dt { margin-left: auto; font-size: 13px; color: var(--faint); }
+  /* Touch-friendly defaults */
+  .btn { min-height: 44px; touch-action: manipulation; }
+  .nav-item { min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .option { min-height: 48px; touch-action: manipulation; }
+  .chip { min-height: 40px; display: inline-flex; align-items: center; touch-action: manipulation; }
+  input, select, textarea { font-size: 16px; } /* prevents iOS zoom on focus */
+
+  /* Mobile top bar (hidden on desktop) */
+  .mobile-bar {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--sidebar);
+    color: var(--nav-active);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .mobile-bar .logo {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--nav-active);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border-radius: 6px;
+  }
+  .menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  body.menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  body.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 28, 23, 0.45);
+    z-index: 45;
+  }
+
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .hero { flex-direction: column; }
+    .mini-cell { width: 160px; height: 140px; align-self: center; }
+    .explorer-split { flex-direction: column; }
+    .explorer-info { width: 100%; min-width: 0; }
+    .split { flex-direction: column; height: auto; min-height: 0; }
+    .proj-list-wrap { width: 100%; min-width: 0; max-height: 220px; }
+    .tools { flex-direction: column; }
+    .tools select { width: 100%; }
+    .topbar { padding: 16px 18px 0; }
+    .page-title { font-size: 24px; }
+    .content { padding: 14px 16px 32px; }
+    .divider { margin: 12px 16px 0; }
+    .hero h2 { font-size: 26px; }
+    .quiz-q { font-size: 18px; }
+    .btn + .btn { margin-left: 0; margin-top: 8px; }
+    .quiz-actions { display: flex; flex-direction: column; align-items: stretch; }
+    .quiz-actions .btn { width: 100%; margin: 0 0 8px 0; }
+  }
+
+  @media (max-width: 720px) {
+    body { flex-direction: column; overflow: auto; }
+    html, body { height: auto; min-height: 100%; }
+
+    .mobile-bar { display: flex; }
+    .sidebar-backdrop { display: block; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    body.menu-open .sidebar-backdrop { opacity: 1; pointer-events: auto; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(280px, 86vw);
+      min-width: 0;
+      z-index: 50;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+      padding-top: 20px;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+    }
+    body.menu-open .sidebar { transform: translateX(0); }
+
+    .main {
+      width: 100%;
+      min-height: calc(100dvh - 56px);
+      overflow: visible;
+    }
+    .content {
+      overflow: visible;
+      padding-bottom: 48px;
+    }
+    .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat .v { font-size: 22px; }
+    .card { padding: 14px 14px; }
+    .chat-log { height: 260px; }
+    .chat-row { flex-direction: column; }
+    .chat-row .btn { width: 100%; }
+    .cell-wrap, #cellSvg { min-height: 360px; }
+    .proj-form { padding-right: 0; }
+    .nav-item { font-size: 15px; padding: 14px 12px 14px 0; }
+  }
+
+  @media (max-width: 420px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .hero h2 { font-size: 22px; }
+    .page-title { font-size: 22px; }
+    .content { padding: 12px 12px 40px; }
+    .topbar { padding: 12px 12px 0; }
+    .divider { margin: 10px 12px 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" type="button">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo">Biology Lab</div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h1>BIOLOGY LAB</h1>
+      <div class="sub" id="brandSub">STUDY AND RESEARCH</div>
+    </div>
+    <div class="leaf-line"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">Glossary · Check · Notebook · Cell</div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="kicker" id="pageKicker"></div>
+      <div class="page-title" id="pageTitle"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="content" id="content"></div>
+  </div>
+
+<script>
+/* ========== i18n ========== */
+const T = {
+  ru: {
+    subtitle: "УЧЁБА И ИССЛЕДОВАНИЕ",
+    overview: "Обзор", library: "Библиотека", practice: "Практика",
+    projects: "Тетрадь", explorer: "Клетка", assistant: "Помощник", settings: "Настройки",
+    welcome: "Лаборатория для учёбы\nи исследования",
+    intro: "Справочник терминов, проверка знаний, рабочая тетрадь и интерактивный проводник по клетке.",
+    topics: "НАПРАВЛЕНИЯ", terms: "ТЕРМИНЫ", questions: "ВОПРОСЫ", projects_count: "ЗАПИСИ В ТЕТРАДИ",
+    search: "Поиск по термину, определению или разделу", all: "Все направления",
+    check: "Проверить", next: "Дальше", new_project: "Новая запись", project_name: "Название",
+    hypothesis: "Гипотеза", goal: "Цель", methods: "Методы", results: "Наблюдения и результаты",
+    conclusion: "Выводы", save: "Сохранить", delete: "Удалить", export: "Экспорт",
+    ask: "Спросите о термине, процессе или плане исследования", send: "Спросить",
+    api_key: "Необязательный API-ключ OpenAI", language: "Язык интерфейса",
+    saved: "Запись сохранена в браузере.", correct: "Верно.", wrong: "Пока неверно.",
+    answer_first: "Сначала выберите вариант.", empty_project: "Введите название записи.",
+    assistant_hint: "Помощник объясняет термины и помогает наметить учебное исследование.",
+    select_project: "Выберите запись слева или начните новую.",
+    no_results: "Ничего не найдено.", progress: "Сессия", quiz_done: "Проверка завершена",
+    score: "Результат", apply: "Применить", about: "О лаборатории",
+    about_text: "Biology Lab хранит тетрадь в браузере (localStorage).\nСправочник — учебный набор.\nКлюч ИИ не сохраняется на диск.\nВкладка «Клетка» — интерактивный проводник.",
+    key_hint: "Ключ остаётся только в памяти страницы, пока она открыта.",
+    restart: "Пройти снова", thinking: "Собираю ответ…", you_label: "Вы", ai_name: "Лаборатория",
+    delete_confirm: "Удалить эту запись?", organism: "Объект или вид", location: "Место и условия",
+    references: "Источники", status: "Статус",
+    status_draft: "Черновик", status_active: "В работе", status_complete: "Завершено",
+    template: "Черновик по шаблону",
+    tpl_hypothesis: "Если изменить …, то … изменится, потому что …",
+    tpl_goal: "Проверить, связан ли … с … на выбранном объекте.",
+    tpl_methods: "1. Объект и объём выборки\n2. Что измеряем и в каких единицах\n3. Условия, которые держим постоянными\n4. С чем сравниваем результат",
+    tpl_results: "Наблюдения, числа и то, что не совпало с ожиданием.",
+    tpl_conclusion: "Что данные позволяют сказать, а чего они не доказывают.",
+    library_kicker: "СПРАВОЧНИК", practice_kicker: "ПРОВЕРКА ПОНИМАНИЯ",
+    notebook_kicker: "РАБОЧАЯ ТЕТРАДЬ", explorer_kicker: "КЛЕТОЧНЫЙ ПРОВОДНИК",
+    study_title: "Учёба", research_title: "Исследование",
+    browse_library: "Открыть справочник", start_quiz: "Проверить знания",
+    open_projects: "Открыть тетрадь", ask_ai: "Спросить помощника", open_explorer: "Открыть клетку",
+    session_line: "Верных ответов в этой сессии", recent: "Последние записи",
+    no_projects_short: "Тетрадь пока пуста.", question_of: "Вопрос", explanation: "Пояснение",
+    correct_answer: "Верный ответ", results_body: "Верных ответов",
+    local_note: "Краткая справка из локальной библиотеки. Для развёрнутого ответа укажите API-ключ в настройках.",
+    net_error: "Не удалось связаться с сервисом.", api_error: "Сервис отклонил запрос.",
+    empty_ai: "Сервис не вернул текст.", suggestions: "Можно спросить",
+    sug1: "Чем транскрипция отличается от трансляции?",
+    sug2: "Что такое гомеостаз на примере глюкозы?",
+    sug3: "Как сформулировать учебную гипотезу?",
+    updated: "Обновлено", library_note: "Определения на русском: стартовый учебный набор.",
+    see_results: "К результату", of: "из", welcome_kicker: "BIOLOGY LAB",
+    study_copy: "Термины по разделам и короткая проверка с пояснением после ответа.",
+    research_copy: "Запись хранит объект, гипотезу, методы, наблюдения, выводы и источники.",
+    continue_quiz: "Продолжить проверку",
+    ai_hello: "Можно спросить определение, сравнение процессов или как разложить учебную работу на цель, методы и вывод.",
+    found: "Найдено", locked: "Ответ уже принят",
+    local_empty: "В локальной библиотеке нет прямой статьи. Спросите термин — клетка, ДНК, фотосинтез, гомеостаз — или опишите гипотезу.",
+    explorer_title: "Интерактивная клетка",
+    explorer_hint: "Нажмите на органеллу — справа появится описание. Уникальный учебный инструмент.",
+    explorer_empty: "Выберите органеллу на схеме.",
+  },
+  en: {
+    subtitle: "STUDY AND RESEARCH",
+    overview: "Overview", library: "Library", practice: "Practice",
+    projects: "Notebook", explorer: "Cell", assistant: "Assistant", settings: "Settings",
+    welcome: "A lab for study\nand research",
+    intro: "A glossary, a knowledge check, a notebook, and an interactive cell explorer.",
+    topics: "FIELDS", terms: "TERMS", questions: "QUESTIONS", projects_count: "NOTEBOOK ENTRIES",
+    search: "Search a term, definition, or field", all: "All fields",
+    check: "Check", next: "Next", new_project: "New entry", project_name: "Title",
+    hypothesis: "Hypothesis", goal: "Goal", methods: "Methods", results: "Observations and results",
+    conclusion: "Conclusions", save: "Save", delete: "Delete", export: "Export",
+    ask: "Ask about a term, a process, or a study plan", send: "Ask",
+    api_key: "Optional OpenAI API key", language: "Interface language",
+    saved: "Entry saved in the browser.", correct: "Correct.", wrong: "Not quite.",
+    answer_first: "Choose an option first.", empty_project: "Enter a title.",
+    assistant_hint: "The assistant explains terms and helps outline a student study.",
+    select_project: "Choose an entry on the left, or start a new one.",
+    no_results: "Nothing matched.", progress: "Session", quiz_done: "Check complete",
+    score: "Score", apply: "Apply", about: "About this lab",
+    about_text: "Biology Lab keeps the notebook in the browser (localStorage).\nThe glossary is a starter set.\nThe AI key is never written to disk.\nThe Cell tab is an interactive explorer.",
+    key_hint: "The key stays in page memory while the tab is open.",
+    restart: "Try again", thinking: "Working on an answer…", you_label: "You", ai_name: "Lab",
+    delete_confirm: "Delete this entry?", organism: "Organism or subject", location: "Place and conditions",
+    references: "Sources", status: "Status",
+    status_draft: "Draft", status_active: "In progress", status_complete: "Complete",
+    template: "Draft from template",
+    tpl_hypothesis: "If … changes, then … will change, because …",
+    tpl_goal: "Test whether … is associated with … in the chosen subject.",
+    tpl_methods: "1. Subject and sample size\n2. What is measured, and in which units\n3. Conditions held constant\n4. What the result is compared with",
+    tpl_results: "Observations, numbers, and what did not match the expectation.",
+    tpl_conclusion: "What the data can support, and what they do not prove.",
+    library_kicker: "REFERENCE", practice_kicker: "KNOWLEDGE CHECK",
+    notebook_kicker: "LAB NOTEBOOK", explorer_kicker: "CELL EXPLORER",
+    study_title: "Study", research_title: "Research",
+    browse_library: "Open the glossary", start_quiz: "Check knowledge",
+    open_projects: "Open the notebook", ask_ai: "Ask the assistant", open_explorer: "Open the cell",
+    session_line: "Correct answers this session", recent: "Recent entries",
+    no_projects_short: "The notebook is empty.", question_of: "Question", explanation: "Explanation",
+    correct_answer: "Correct answer", results_body: "Correct answers",
+    local_note: "Short note from the local library. Add an API key in Settings for a fuller answer.",
+    net_error: "The service could not be reached.", api_error: "The service rejected the request.",
+    empty_ai: "The service returned no text.", suggestions: "You can ask",
+    sug1: "How is transcription different from translation?",
+    sug2: "What is homeostasis, using glucose as an example?",
+    sug3: "How do I phrase a student hypothesis?",
+    updated: "Updated", library_note: "Definitions are in Russian: this is a starter study set.",
+    see_results: "See result", of: "of", welcome_kicker: "BIOLOGY LAB",
+    study_copy: "Terms by field, and a short check that explains the answer after you commit.",
+    research_copy: "An entry keeps the subject, hypothesis, methods, observations, conclusions, and sources.",
+    continue_quiz: "Continue the check",
+    ai_hello: "Ask for a definition, a comparison of processes, or how to split a student study into goal, methods, and conclusion.",
+    found: "Found", locked: "Answer already submitted",
+    local_empty: "No direct entry. Ask about a glossary term — cell, DNA, photosynthesis, homeostasis — or describe a hypothesis.",
+    explorer_title: "Interactive cell",
+    explorer_hint: "Click an organelle — a short description appears on the right.",
+    explorer_empty: "Select an organelle on the diagram.",
+  },
+  kk: {
+    subtitle: "ОҚУ ЖӘНЕ ЗЕРТТЕУ",
+    overview: "Шолу", library: "Кітапхана", practice: "Тәжірибе",
+    projects: "Дәптер", explorer: "Жасуша", assistant: "Көмекші", settings: "Баптаулар",
+    welcome: "Оқу мен зерттеуге\nарналған зертхана",
+    intro: "Терминдер анықтамалығы, білімді тексеру, жұмыс дәптері және интерактивті жасуша проводнигі.",
+    topics: "БАҒЫТТАР", terms: "ТЕРМИНДЕР", questions: "СҰРАҚТАР", projects_count: "ДӘПТЕР ЖАЗБАЛАРЫ",
+    search: "Термин, анықтама немесе бөлім бойынша іздеу", all: "Барлық бағыттар",
+    check: "Тексеру", next: "Келесі", new_project: "Жаңа жазба", project_name: "Атауы",
+    hypothesis: "Болжам", goal: "Мақсат", methods: "Әдістер", results: "Бақылау мен нәтижелер",
+    conclusion: "Қорытынды", save: "Сақтау", delete: "Жою", export: "Экспорт",
+    ask: "Термин, үдеріс немесе зерттеу жоспары туралы сұраңыз", send: "Сұрау",
+    api_key: "Қосымша OpenAI API кілті", language: "Интерфейс тілі",
+    saved: "Жазба браузерде сақталды.", correct: "Дұрыс.", wrong: "Әзірге қате.",
+    answer_first: "Алдымен нұсқаны таңдаңыз.", empty_project: "Жазба атауын енгізіңіз.",
+    assistant_hint: "Көмекші терминдерді түсіндіреді және оқу зерттеуінің нобайын құруға көмектеседі.",
+    select_project: "Сол жақтан жазбаны таңдаңыз немесе жаңасын бастаңыз.",
+    no_results: "Ештеңе табылмады.", progress: "Сессия", quiz_done: "Тексеру аяқталды",
+    score: "Нәтиже", apply: "Қолдану", about: "Зертхана туралы",
+    about_text: "Biology Lab дәптерді браузерде (localStorage) сақтайды.\nАнықтамалық — бастапқы оқу жинағы.\nЖИ кілті дискке жазылмайды.",
+    key_hint: "Кілт бет ашық тұрғанда жадта қалады.",
+    restart: "Қайта өту", thinking: "Жауап дайындалуда…", you_label: "Сіз", ai_name: "Зертхана",
+    delete_confirm: "Бұл жазбаны жою керек пе?", organism: "Нысан немесе түр", location: "Орын және жағдай",
+    references: "Дереккөздер", status: "Күйі",
+    status_draft: "Нобай", status_active: "Жұмыс үстінде", status_complete: "Аяқталды",
+    template: "Үлгі бойынша нобай",
+    tpl_hypothesis: "Егер … өзгерсе, онда … өзгереді, өйткені …",
+    tpl_goal: "Таңдалған нысанда … пен … байланысын тексеру.",
+    tpl_methods: "1. Нысан және іріктеме көлемі\n2. Нені және қандай бірлікте өлшейміз\n3. Тұрақты ұсталатын жағдайлар\n4. Нәтиже немен салыстырылады",
+    tpl_results: "Бақылаулар, сандар және күткенге сай келмегені.",
+    tpl_conclusion: "Деректер нені растайды және нені дәлелдемейді.",
+    library_kicker: "АНЫҚТАМАЛЫҚ", practice_kicker: "ТҮСІНУДІ ТЕКСЕРУ",
+    notebook_kicker: "ЖҰМЫС ДӘПТЕРІ", explorer_kicker: "ЖАСУША ПРОВОДНИГІ",
+    study_title: "Оқу", research_title: "Зерттеу",
+    browse_library: "Анықтамалықты ашу", start_quiz: "Білімді тексеру",
+    open_projects: "Дәптерді ашу", ask_ai: "Көмекшіден сұрау", open_explorer: "Жасушаны ашу",
+    session_line: "Осы сессиядағы дұрыс жауаптар", recent: "Соңғы жазбалар",
+    no_projects_short: "Дәптер әзірге бос.", question_of: "Сұрақ", explanation: "Түсіндірме",
+    correct_answer: "Дұрыс жауап", results_body: "Дұрыс жауаптар",
+    local_note: "Жергілікті кітапханадағы қысқа анықтама.",
+    net_error: "Қызметке қосылу мүмкін болмады.", api_error: "Қызмет сұрауды қабылдамады.",
+    empty_ai: "Қызмет мәтін қайтармады.", suggestions: "Сұрауға болады",
+    sug1: "Транскрипция трансляциядан несімен ерекшеленеді?",
+    sug2: "Гомеостаз деген не, глюкоза мысалында?",
+    sug3: "Оқу болжамын қалай тұжырымдауға болады?",
+    updated: "Жаңартылды", library_note: "Анықтамалар орыс тілінде: бастапқы оқу жинағы.",
+    see_results: "Нәтижеге", of: "/", welcome_kicker: "BIOLOGY LAB",
+    study_copy: "Бөлімдер бойынша терминдер және қысқа тексеру.",
+    research_copy: "Жазба нысанды, болжамды, әдістерді, бақылауды, қорытындыны сақтайды.",
+    continue_quiz: "Тексеруді жалғастыру",
+    ai_hello: "Анықтама, үдерістерді салыстыру немесе оқу жұмысын бөлу туралы сұраңыз.",
+    found: "Табылды", locked: "Жауап қабылданған",
+    local_empty: "Тікелей мақала жоқ. Жасуша, ДНҚ, фотосинтез, гомеостаз туралы сұраңыз.",
+    explorer_title: "Интерактивті жасуша",
+    explorer_hint: "Органелланы басыңыз — оң жақта сипаттама пайда болады.",
+    explorer_empty: "Схемадағы органелланы таңдаңыз.",
+  }
+};
+
+const ORGANELLES = {
+  membrane: {
+    ru: ["Клеточная мембрана", "Избирательно проницаемая оболочка. Регулирует транспорт веществ, поддерживает форму и участвует в сигналах."],
+    en: ["Plasma membrane", "Selectively permeable boundary. Controls transport, maintains shape and participates in signalling."],
+    kk: ["Жасуша мембранасы", "Таңдамалы өткізгіш қабық. Заттар тасымалын реттейді."],
+    color: "#2a8f55"
+  },
+  nucleus: {
+    ru: ["Ядро", "Содержит основную часть ДНК. Управляет экспрессией генов и делением клетки."],
+    en: ["Nucleus", "Holds most of the DNA. Controls gene expression and cell division."],
+    kk: ["Ядро", "ДНҚ-ның негізгі бөлігін сақтайды. Ген экспрессиясын басқарады."],
+    color: "#3d6b8a"
+  },
+  mito: {
+    ru: ["Митохондрия", "«Энергетическая станция». Здесь происходит большая часть клеточного дыхания и синтез АТФ."],
+    en: ["Mitochondrion", "The powerhouse. Site of most cellular respiration and ATP synthesis."],
+    kk: ["Митохондрия", "Энергия станциясы. АТФ синтезі."],
+    color: "#c47a3a"
+  },
+  er: {
+    ru: ["Эндоплазматическая сеть", "Сеть мембран. Шероховатая ЭС — синтез белков, гладкая — липиды и детоксикация."],
+    en: ["Endoplasmic reticulum", "Membrane network. Rough ER aids protein synthesis; smooth ER handles lipids."],
+    kk: ["Эндоплазмалық тор", "Мембраналық тор. Ақуыз және липидтер."],
+    color: "#7a6a9a"
+  },
+  golgi: {
+    ru: ["Аппарат Гольджи", "Модифицирует, сортирует и упаковывает белки и липиды для транспорта."],
+    en: ["Golgi apparatus", "Modifies, sorts and packages proteins and lipids for transport."],
+    kk: ["Гольджи аппараты", "Ақуыздар мен липидтерді сұрыптайды және қаптайды."],
+    color: "#a86b4a"
+  },
+  ribo: {
+    ru: ["Рибосома", "Синтезирует белки по матрице мРНК. Свободная или прикреплённая к ЭС."],
+    en: ["Ribosome", "Builds proteins from mRNA. Free or attached to the ER."],
+    kk: ["Рибосома", "мРНҚ бойынша ақуыз синтездейді."],
+    color: "#2a8f55"
+  },
+  cyto: {
+    ru: ["Цитоплазма", "Внутренняя среда клетки. Здесь расположены органеллы и идут реакции метаболизма."],
+    en: ["Cytoplasm", "The internal medium. Contains organelles and hosts metabolic reactions."],
+    kk: ["Цитоплазма", "Жасушаның ішкі ортасы."],
+    color: "#5a8a6a"
+  },
+  chloro: {
+    ru: ["Хлоропласт", "Место фотосинтеза (в растительной клетке). Содержит хлорофилл."],
+    en: ["Chloroplast", "Site of photosynthesis in plant cells. Contains chlorophyll."],
+    kk: ["Хлоропласт", "Фотосинтез орны. Хлорофилл бар."],
+    color: "#2f8f4a"
+  }
+};
+
+const TERMS = [
+  ["Клеточная биология","Клетка","Наименьшая структурная и функциональная единица живых организмов.","Клетки образуют ткани и органы."],
+  ["Клеточная биология","Ядро","Органоид эукариотической клетки, содержащий основную часть ДНК.","Хранение и реализация генетической информации."],
+  ["Клеточная биология","Митохондрия","Органоид, в котором происходит большая часть клеточного дыхания.","Образование АТФ."],
+  ["Клеточная биология","Рибосома","Клеточная структура, синтезирующая белки.","Сборка белка по мРНК."],
+  ["Клеточная биология","Цитоплазма","Внутренняя среда клетки между мембраной и ядром.","Органоиды и реакции."],
+  ["Клеточная биология","Клеточная мембрана","Избирательно проницаемая оболочка клетки.","Регулирует транспорт веществ."],
+  ["Генетика","ДНК","Молекула, хранящая наследственную информацию.","Последовательности генов."],
+  ["Генетика","Ген","Участок ДНК, продукт которого — РНК или белок.","Влияет на наследуемые признаки."],
+  ["Генетика","Аллель","Одна из альтернативных форм определённого гена.","Вариант признака."],
+  ["Генетика","Генотип","Совокупность генетических вариантов организма.","Взаимодействует со средой."],
+  ["Генетика","Фенотип","Наблюдаемые характеристики организма.","Генотип + среда."],
+  ["Генетика","Мутация","Устойчивое изменение генетического материала.","Нейтральная, вредная или полезная."],
+  ["Биохимия","Белок","Биомолекула из аминокислот.","Ферменты, антитела, структура."],
+  ["Биохимия","Фермент","Биологический катализатор.","Амилаза расщепляет крахмал."],
+  ["Биохимия","АТФ","Молекула переноса энергии в клетке.","Энергетическая валюта."],
+  ["Биохимия","Липиды","Гидрофобные или амфифильные биомолекулы.","Мембраны и запас энергии."],
+  ["Биохимия","Углеводы","Источник и запас энергии.","Глюкоза и крахмал."],
+  ["Ботаника","Фотосинтез","Преобразование световой энергии в химическую.","В хлоропластах."],
+  ["Ботаника","Хлорофилл","Зелёный пигмент, поглощающий свет.","Участвует в фотосинтезе."],
+  ["Ботаника","Ксилема","Проводящая ткань: вода и минеральные вещества.","От корней вверх."],
+  ["Ботаника","Флоэма","Проводящая ткань: органические вещества.","Продукты фотосинтеза."],
+  ["Ботаника","Устьица","Поры листа для газообмена и испарения.","Замыкающие клетки."],
+  ["Зоология","Позвоночные","Животные с позвоночным столбом.","Рыбы, амфибии, рептилии, птицы, млекопитающие."],
+  ["Зоология","Беспозвоночные","Животные без позвоночника.","Насекомые, моллюски, черви."],
+  ["Зоология","Метаморфоз","Изменение строения в ходе развития.","Гусеница → бабочка."],
+  ["Анатомия и физиология","Гомеостаз","Поддержание стабильных внутренних условий.","Температура, глюкоза."],
+  ["Анатомия и физиология","Нейрон","Клетка нервной системы.","Электрические и химические сигналы."],
+  ["Анатомия и физиология","Гормон","Сигнальная молекула.","Инсулин и глюкоза."],
+  ["Анатомия и физиология","Иммунитет","Распознавание и ограничение чужеродных агентов.","Врождённый и адаптивный."],
+  ["Микробиология","Бактерия","Одноклеточный прокариот.","Пищеварение, круговорот веществ."],
+  ["Микробиология","Вирус","Неклеточный инфекционный агент.","Размножается внутри клетки хозяина."],
+  ["Микробиология","Микробиом","Совокупность микроорганизмов среды.","Микробиом кишечника."],
+  ["Экология","Экосистема","Сообщество + неживая среда.","Лес, озеро, степь."],
+  ["Экология","Биоразнообразие","Разнообразие жизни.","Устойчивость экосистем."],
+  ["Экология","Пищевая цепь","Передача вещества и энергии через питание.","Трава → кузнечик → лягушка."],
+  ["Эволюция","Естественный отбор","Разная успешность размножения наследуемых вариантов.","Механизм эволюции."],
+  ["Эволюция","Адаптация","Наследуемая особенность, повышающая приспособленность.","Густой мех в холоде."],
+  ["Эволюция","Вид","Группа с общей эволюционной историей.","Зависит от концепции вида."],
+  ["Молекулярная биология","Транскрипция","Синтез РНК на матрице ДНК.","Реализация генетической информации."],
+  ["Молекулярная биология","Трансляция","Синтез полипептида по мРНК.","Кодоны → аминокислоты."],
+  ["Молекулярная биология","РНК","Нуклеиновая кислота: реализация и регуляция.","мРНК, тРНК, рРНК."],
+  ["Микология","Гифа","Нитевидная структура грибов.","Мицелий."],
+  ["Микология","Мицелий","Вегетативное тело гриба из гиф.","Поглощает вещества."],
+  ["Биотехнология","Биотехнология","Использование организмов и биомолекул.","Ферменты, вакцины."],
+  ["Биотехнология","Биореактор","Контролируемая система для биопроцессов.","Промышленная биотехнология."],
+  ["Палеонтология","Ископаемое","Остатки или следы древних организмов.","История жизни."],
+  ["Биостатистика","Выборка","Часть популяции для статистических выводов.","Способ отбора важен."],
+  ["Биостатистика","Корреляция","Статистическая связь переменных.","Не доказывает причинность."],
+];
+
+const QUIZ = [
+  ["Какой органоид чаще всего называют местом образования большей части АТФ?","Митохондрия",["Рибосома","Митохондрия","Аппарат Гольджи","Лизосома"],"Митохондрии участвуют в клеточном дыхании и синтезе АТФ."],
+  ["Какая молекула хранит наследственную информацию у большинства организмов?","ДНК",["АТФ","Глюкоза","ДНК","Липид"],"ДНК содержит генетическую информацию."],
+  ["Как называется синтез РНК на матрице ДНК?","Транскрипция",["Трансляция","Транскрипция","Репликация","Диффузия"],"Транскрипция — РНК по ДНК. Трансляция — белок по мРНК."],
+  ["Где у растений происходит фотосинтез?","В хлоропластах",["В митохондриях","В ядре","В хлоропластах","В рибосомах"],"Хлоропласты содержат хлорофилл."],
+  ["Что изучает экология?","Взаимодействия организмов и среды",["Только строение клеток","Взаимодействия организмов и среды","Только наследственность","Состав минералов"],"Экология — связи организмов и среды."],
+  ["Как называется поддержание постоянства внутренней среды?","Гомеостаз",["Мутация","Гомеостаз","Эволюция","Метаморфоз"],"Например температура или уровень глюкозы."],
+  ["Какая структура синтезирует белок?","Рибосома",["Лизосома","Рибосома","Ядрышко","Вакуоль"],"Рибосомы осуществляют трансляцию."],
+  ["Что такое фенотип?","Наблюдаемые характеристики организма",["Только набор генов","Наблюдаемые характеристики организма","Набор хромосом вида","Последовательность РНК"],"Фенотип = генотип + среда."],
+  ["Как называется проводящая ткань растений, переносящая воду?","Ксилема",["Флоэма","Ксилема","Эпидерма","Меристема"],"Ксилема — вода; флоэма — органика."],
+  ["Корреляция между двумя признаками означает, что...","Они статистически связаны",["Один обязательно вызывает другой","Они статистически связаны","Они всегда одинаковы","Между ними нет связи"],"Корреляция ≠ причинность."],
+  ["Что такое аллель?","Одна из форм гена",["Клетка крови","Одна из форм гена","Орган растения","Тип экосистемы"],"Альтернативный вариант гена."],
+  ["Чем вирус принципиально отличается от бактерии?","У вируса нет клеточного строения",["Вирус всегда крупнее бактерии","У вируса нет клеточного строения","Вирус имеет ядро","Вирус синтезирует АТФ вне клетки"],"Вирус размножается только внутри клетки хозяина."],
+  ["Естественный отбор — это…","Разная успешность размножения наследуемых вариантов",["Любое случайное изменение ДНК","Разная успешность размножения наследуемых вариантов","Смена экосистемы за один сезон","Только искусственный выбор человека"],"Успешные варианты становятся чаще."],
+  ["Какая ткань растения переносит продукты фотосинтеза?","Флоэма",["Ксилема","Флоэма","Корка","Камбий"],"Флоэма распределяет органические вещества."],
+];
+
+/* ========== State ========== */
+const state = {
+  lang: localStorage.getItem("bl_lang") || "ru",
+  page: "overview",
+  projects: JSON.parse(localStorage.getItem("bl_projects") || "[]"),
+  currentProject: null,
+  qIndex: 0,
+  qResults: {},
+  qOrder: {},
+  selectedAnswer: null,
+  apiKey: "",
+  termQuery: "",
+  termCat: "",
+  selectedOrg: null,
+};
+
+function t(key) {
+  return (T[state.lang] && T[state.lang][key]) || T.ru[key] || key;
+}
+
+function fields() {
+  return [...new Set(TERMS.map(x => x[0]))].sort();
+}
+
+function saveProjects() {
+  localStorage.setItem("bl_projects", JSON.stringify(state.projects));
+}
+
+function score() {
+  let c = 0;
+  for (const [i, ans] of Object.entries(state.qResults)) {
+    if (ans === QUIZ[+i][1]) c++;
+  }
+  return c;
+}
+
+/* ========== Nav ========== */
+const PAGES = [
+  ["overview","01"],["library","02"],["practice","03"],
+  ["projects","04"],["explorer","05"],["assistant","06"],["settings","07"]
+];
+
+function renderNav() {
+  document.getElementById("brandSub").textContent = t("subtitle");
+  const nav = document.getElementById("nav");
+  nav.innerHTML = PAGES.map(([p, n]) =>
+    `<div class="nav-item ${state.page===p?"active":""}" data-page="${p}">
+      <div class="mark"></div>
+      <span class="nav-num">${n}</span> ${t(p)}
+    </div>`
+  ).join("");
+  nav.querySelectorAll(".nav-item").forEach(el => {
+    el.onclick = () => showPage(el.dataset.page);
+  });
+}
+
+function closeMenu() {
+  document.body.classList.remove("menu-open");
+}
+
+function openMenu() {
+  document.body.classList.add("menu-open");
+}
+
+function toggleMenu() {
+  document.body.classList.toggle("menu-open");
+}
+
+function showPage(page) {
+  state.page = page;
+  closeMenu();
+  renderNav();
+  const kickers = {
+    overview: t("subtitle"), library: t("library_kicker"), practice: t("practice_kicker"),
+    projects: t("notebook_kicker"), explorer: t("explorer_kicker"),
+    assistant: "ASSISTANT", settings: "SETTINGS"
+  };
+  document.getElementById("pageKicker").textContent = kickers[page] || "";
+  document.getElementById("pageTitle").textContent = t(page);
+  const content = document.getElementById("content");
+  content.innerHTML = "";
+  const fn = window["page_" + page];
+  if (fn) fn(content);
+  content.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+/* ========== Overview ========== */
+function page_overview(el) {
+  const done = Object.keys(state.qResults).length;
+  el.innerHTML = `
+    <div class="card paper">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-kicker">${t("welcome_kicker")}</div>
+          <h2>${t("welcome")}</h2>
+          <p>${t("intro")}</p>
+        </div>
+        <svg class="mini-cell" viewBox="0 0 210 180" aria-hidden="true">
+          <ellipse cx="105" cy="88" rx="88" ry="70" fill="#dff0e4" stroke="#2a8f55" stroke-width="2.5"/>
+          <ellipse cx="105" cy="88" rx="80" ry="62" fill="#cfead8"/>
+          <ellipse cx="88" cy="78" rx="28" ry="24" fill="#b8d4e4" stroke="#3d6b8a" stroke-width="2"/>
+          <ellipse cx="88" cy="78" rx="10" ry="9" fill="#3d6b8a"/>
+          <ellipse cx="150" cy="70" rx="18" ry="12" fill="#f5e0cc" stroke="#c47a3a" stroke-width="1.5"/>
+          <ellipse cx="55" cy="120" rx="16" ry="11" fill="#f5e0cc" stroke="#c47a3a" stroke-width="1.5"/>
+          <ellipse cx="145" cy="125" rx="20" ry="14" fill="#c8e8d0" stroke="#2f8f4a" stroke-width="1.5"/>
+          <text x="105" y="172" text-anchor="middle" fill="#9a5b32" font-size="10" font-weight="700" font-family="system-ui">FIG. 01 · CELL</text>
+        </svg>
+      </div>
+    </div>
+    <div class="stats">
+      ${[
+        [t("topics"), fields().length],
+        [t("terms"), TERMS.length],
+        [t("questions"), QUIZ.length],
+        [t("projects_count"), state.projects.length]
+      ].map(([title,v]) => `<div class="card stat"><div class="t">${title}</div><div class="v">${v}</div></div>`).join("")}
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title">${t("study_title")}</div>
+        <p class="muted">${t("study_copy")}</p>
+        <div class="mt">
+          <button class="btn primary" onclick="showPage('library')">${t("browse_library")}</button>
+        </div>
+        <div class="mt-sm">
+          <button class="btn" onclick="showPage('practice')">${done ? t("continue_quiz") : t("start_quiz")}</button>
+        </div>
+        <p class="mt" style="color:var(--green);font-size:13px">${t("session_line")}: ${score()} · ${done} ${t("of")} ${QUIZ.length}</p>
+      </div>
+      <div class="card">
+        <div class="section-title">${t("research_title")}</div>
+        <p class="muted">${t("research_copy")}</p>
+        <div class="mt">
+          <button class="btn primary" onclick="newProject()">${t("new_project")}</button>
+        </div>
+        <div class="mt-sm">
+          <button class="btn" onclick="newProjectTemplate()">${t("template")}</button>
+        </div>
+        <div class="mt-sm">
+          <button class="btn" onclick="showPage('explorer')">${t("open_explorer")}</button>
+        </div>
+      </div>
+    </div>
+    <div class="card mt-lg">
+      <div style="font-size:11px;font-weight:700;color:var(--copper);letter-spacing:.06em;margin-bottom:10px">${t("recent")}</div>
+      ${state.projects.length === 0
+        ? `<p class="muted">${t("no_projects_short")}</p>`
+        : state.projects.slice(0,4).map((p,i) => `
+          <div class="recent-line" onclick="openProject(${i})">
+            <span class="st">${t("status_"+(p.status||"draft"))}</span>
+            <span>${esc(p.name||"—")}</span>
+            <span class="dt">${p.updated||""}</span>
+          </div>`).join("")}
+    </div>`;
+}
+
+/* ========== Library ========== */
+function page_library(el) {
+  const cats = [t("all"), ...fields()];
+  el.innerHTML = `
+    <p class="note">${t("library_note")}</p>
+    <div class="tools">
+      <input type="text" id="termSearch" placeholder="${t("search")}" value="${esc(state.termQuery)}" />
+      <select id="termCat">${cats.map(c => `<option ${c===(state.termCat||t("all"))?"selected":""}>${esc(c)}</option>`).join("")}</select>
+    </div>
+    <div class="count" id="termCount"></div>
+    <div id="termList"></div>`;
+  const search = document.getElementById("termSearch");
+  const cat = document.getElementById("termCat");
+  const refresh = () => {
+    state.termQuery = search.value;
+    state.termCat = cat.value;
+    const q = search.value.trim().toLowerCase();
+    const showAll = cat.value === t("all") || !fields().includes(cat.value);
+    const found = TERMS.filter(item =>
+      (showAll || item[0] === cat.value) &&
+      (!q || item.join(" ").toLowerCase().includes(q))
+    );
+    document.getElementById("termCount").textContent = `${t("found")}: ${found.length}`;
+    const list = document.getElementById("termList");
+    if (!found.length) {
+      list.innerHTML = `<p class="muted" style="padding:24px 0">${t("no_results")}</p>`;
+      return;
+    }
+    let last = null, html = "";
+    for (const [field, term, def, ex] of found) {
+      if (showAll && field !== last) {
+        html += `<div class="field-header">${esc(field.toUpperCase())}</div>`;
+        last = field;
+      }
+      html += `<div class="card term-block">
+        ${!showAll ? `<div class="term-field">${esc(field.toUpperCase())}</div>` : ""}
+        <div class="term-name">${esc(term)}</div>
+        <div>${esc(def)}</div>
+        <div class="term-ex">${esc(ex)}</div>
+      </div>`;
+    }
+    list.innerHTML = html;
+  };
+  search.oninput = refresh;
+  cat.onchange = refresh;
+  refresh();
+}
+
+/* ========== Practice ========== */
+function page_practice(el) {
+  el.innerHTML = `<div class="card" id="quizCard" style="padding:24px 28px"></div>`;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const box = document.getElementById("quizCard");
+  if (!box) return;
+  if (state.qIndex >= QUIZ.length) {
+    box.innerHTML = `
+      <div class="quiz-head"><span class="left">${t("quiz_done").toUpperCase()}</span>
+        <span class="right">${t("score")}: ${score()} / ${QUIZ.length}</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+      <div class="quiz-q">${score()} ${t("of")} ${QUIZ.length}</div>
+      <div class="feedback ok">${t("results_body")}: ${score()}.</div>
+      <div class="quiz-actions"><button class="btn primary" onclick="restartQuiz()">${t("restart")}</button></div>`;
+    return;
+  }
+  const [q, answer, options] = QUIZ[state.qIndex];
+  if (!state.qOrder[state.qIndex]) {
+    state.qOrder[state.qIndex] = [...options].sort(() => Math.random() - 0.5);
+  }
+  const locked = state.qIndex in state.qResults;
+  const chosen = state.qResults[state.qIndex] || state.selectedAnswer;
+  const answered = Object.keys(state.qResults).length;
+  const pct = (answered / QUIZ.length) * 100;
+  let feedback = "", explain = "";
+  if (locked) {
+    const ok = chosen === answer;
+    feedback = `<div class="feedback ${ok?"ok":"bad"}">${ok ? t("correct") : t("wrong") + "  " + t("correct_answer") + ": " + answer + "."}</div>`;
+    explain = `<div class="explain">${t("explanation")}: ${QUIZ[state.qIndex][3]}</div>`;
+  }
+  box.innerHTML = `
+    <div class="quiz-head">
+      <span class="left">${t("question_of").toUpperCase()}  ${String(state.qIndex+1).padStart(2,"0")}  ${t("of")}  ${String(QUIZ.length).padStart(2,"0")}</span>
+      <span class="right">${t("score")}: ${score()} / ${QUIZ.length}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q">${esc(q)}</div>
+    <div id="options">
+      ${state.qOrder[state.qIndex].map(opt => {
+        let cls = "option";
+        let dot = "○";
+        if (locked) {
+          if (opt === answer) { cls += " correct"; dot = "●"; }
+          else if (opt === chosen) { cls += " wrong"; dot = "●"; }
+        } else if (opt === state.selectedAnswer) {
+          cls += " selected"; dot = "●";
+        }
+        return `<div class="${cls}" data-opt="${esc(opt)}"><span class="dot">${dot}</span> ${esc(opt)}</div>`;
+      }).join("")}
+    </div>
+    ${feedback}${explain}
+    <div class="quiz-actions">
+      <button class="btn primary" id="checkBtn" ${locked?"disabled":""}>${t("check")}</button>
+      <button class="btn" id="nextBtn" ${locked?"":"disabled"}>${state.qIndex+1===QUIZ.length ? t("see_results") : t("next")}</button>
+    </div>`;
+  if (!locked) {
+    box.querySelectorAll(".option").forEach(o => {
+      o.onclick = () => {
+        state.selectedAnswer = o.dataset.opt;
+        renderQuestion();
+      };
+    });
+  }
+  document.getElementById("checkBtn").onclick = checkAnswer;
+  document.getElementById("nextBtn").onclick = nextQuestion;
+}
+
+function checkAnswer() {
+  if (state.qIndex in state.qResults) return;
+  if (!state.selectedAnswer) {
+    const fb = document.querySelector("#quizCard .feedback");
+    if (!fb) {
+      const div = document.createElement("div");
+      div.className = "feedback bad";
+      div.textContent = t("answer_first");
+      document.getElementById("options").after(div);
+    }
+    return;
+  }
+  state.qResults[state.qIndex] = state.selectedAnswer;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (!(state.qIndex in state.qResults)) return;
+  state.qIndex++;
+  state.selectedAnswer = null;
+  renderQuestion();
+}
+
+function restartQuiz() {
+  state.qIndex = 0;
+  state.qResults = {};
+  state.qOrder = {};
+  state.selectedAnswer = null;
+  renderQuestion();
+}
+
+/* ========== Projects ========== */
+function emptyProject() {
+  return { name:"", status:"draft", organism:"", location:"", hypothesis:"", goal:"", methods:"", results:"", conclusion:"", references:"" };
+}
+
+function page_projects(el) {
+  el.innerHTML = `
+    <div class="split">
+      <div class="card proj-list-wrap">
+        <div style="font-size:11px;font-weight:700;color:var(--copper);letter-spacing:.06em;margin-bottom:10px">${t("notebook_kicker")}</div>
+        <ul class="proj-list" id="projList"></ul>
+        <button class="btn primary" style="width:100%;margin-bottom:6px" onclick="newProject()">${t("new_project")}</button>
+        <button class="btn" style="width:100%" onclick="newProjectTemplate()">${t("template")}</button>
+      </div>
+      <div class="proj-form" id="projForm"></div>
+    </div>`;
+  refreshProjList();
+  if (state.currentProject != null && state.projects[state.currentProject]) {
+    drawProjectForm(state.projects[state.currentProject]);
+  } else if (state._pending) {
+    drawProjectForm(state._pending);
+    state._pending = null;
+  } else if (state.projects.length) {
+    state.currentProject = 0;
+    refreshProjList();
+    drawProjectForm(state.projects[0]);
+  } else {
+    document.getElementById("projForm").innerHTML = `<p class="muted" style="padding:28px 0">${t("select_project")}</p>`;
+  }
+}
+
+function refreshProjList() {
+  const ul = document.getElementById("projList");
+  if (!ul) return;
+  ul.innerHTML = state.projects.map((p,i) =>
+    `<li class="${state.currentProject===i?"active":""}" data-i="${i}">${esc(p.name||"—")} · ${t("status_"+(p.status||"draft"))}</li>`
+  ).join("");
+  ul.querySelectorAll("li").forEach(li => {
+    li.onclick = () => {
+      state.currentProject = +li.dataset.i;
+      refreshProjList();
+      drawProjectForm(state.projects[state.currentProject]);
+    };
+  });
+}
+
+function drawProjectForm(data) {
+  const form = document.getElementById("projForm");
+  if (!form) return;
+  const st = data.status || "draft";
+  form.innerHTML = `
+    <div style="font-size:11px;font-weight:700;color:var(--copper);letter-spacing:.06em;margin-bottom:8px">${t("notebook_kicker")}</div>
+    ${data.updated ? `<p class="note">${t("updated")}: ${esc(data.updated)}</p>` : ""}
+    <label class="field">${t("project_name")}</label>
+    <input type="text" id="pf_name" value="${esc(data.name||"")}" />
+    <label class="field">${t("status")}</label>
+    <select id="pf_status">
+      ${["draft","active","complete"].map(s => `<option value="${s}" ${s===st?"selected":""}>${t("status_"+s)}</option>`).join("")}
+    </select>
+    <label class="field">${t("organism")}</label>
+    <input type="text" id="pf_organism" value="${esc(data.organism||"")}" />
+    <label class="field">${t("location")}</label>
+    <input type="text" id="pf_location" value="${esc(data.location||"")}" />
+    ${["hypothesis","goal","methods","results","conclusion","references"].map(k =>
+      `<label class="field">${t(k)}</label><textarea id="pf_${k}" rows="${k==="methods"?5:3}">${esc(data[k]||"")}</textarea>`
+    ).join("")}
+    <div class="mt-lg">
+      <button class="btn primary" onclick="saveProject()">${t("save")}</button>
+      <button class="btn" onclick="exportProject()">${t("export")}</button>
+      <button class="btn" onclick="deleteProject()">${t("delete")}</button>
+    </div>`;
+}
+
+function getFormData() {
+  const g = id => (document.getElementById(id) || {}).value || "";
+  return {
+    name: g("pf_name"), status: g("pf_status") || "draft",
+    organism: g("pf_organism"), location: g("pf_location"),
+    hypothesis: g("pf_hypothesis"), goal: g("pf_goal"), methods: g("pf_methods"),
+    results: g("pf_results"), conclusion: g("pf_conclusion"), references: g("pf_references"),
+  };
+}
+
+function newProject() {
+  state.currentProject = null;
+  state._pending = emptyProject();
+  if (state.page !== "projects") showPage("projects");
+  else page_projects(document.getElementById("content"));
+}
+
+function newProjectTemplate() {
+  const d = emptyProject();
+  d.hypothesis = t("tpl_hypothesis");
+  d.goal = t("tpl_goal");
+  d.methods = t("tpl_methods");
+  d.results = t("tpl_results");
+  d.conclusion = t("tpl_conclusion");
+  state.currentProject = null;
+  state._pending = d;
+  if (state.page !== "projects") showPage("projects");
+  else page_projects(document.getElementById("content"));
+}
+
+function openProject(i) {
+  state.currentProject = i;
+  showPage("projects");
+}
+
+function saveProject() {
+  const data = getFormData();
+  if (!data.name.trim()) { alert(t("empty_project")); return; }
+  data.updated = new Date().toISOString().slice(0,10);
+  if (state.currentProject == null) {
+    state.projects.push(data);
+    state.currentProject = state.projects.length - 1;
+  } else {
+    state.projects[state.currentProject] = data;
+  }
+  saveProjects();
+  refreshProjList();
+  alert(t("saved"));
+}
+
+function deleteProject() {
+  if (state.currentProject == null) return;
+  if (!confirm(t("delete_confirm"))) return;
+  state.projects.splice(state.currentProject, 1);
+  state.currentProject = null;
+  saveProjects();
+  page_projects(document.getElementById("content"));
+}
+
+function exportProject() {
+  const data = getFormData();
+  if (!data.name.trim()) { alert(t("empty_project")); return; }
+  let md = `# ${data.name}\n\n**${t("status")}:** ${t("status_"+(data.status||"draft"))}\n\n`;
+  for (const k of ["organism","location","hypothesis","goal","methods","results","conclusion","references"]) {
+    md += `## ${t(k)}\n${(data[k]||"").trim() || "—"}\n\n`;
+  }
+  const blob = new Blob([md], {type:"text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "biology_research.md";
+  a.click();
+}
+
+/* ========== Cell Explorer ========== */
+function page_explorer(el) {
+  el.innerHTML = `
+    <p class="note">${t("explorer_hint")}</p>
+    <div class="explorer-split">
+      <div class="cell-wrap" id="cellWrap">
+        <svg id="cellSvg" viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="card explorer-info">
+        <div style="font-size:11px;font-weight:700;color:var(--copper)">${t("explorer_title").toUpperCase()}</div>
+        <h3 id="orgTitle" style="color:var(--muted)">${t("explorer_empty")}</h3>
+        <p id="orgBody" class="muted"></p>
+      </div>
+    </div>`;
+  drawCell();
+  if (state.selectedOrg) selectOrg(state.selectedOrg);
+}
+
+function drawCell() {
+  const svg = document.getElementById("cellSvg");
+  if (!svg) return;
+  const cx = 260, cy = 230;
+  svg.innerHTML = `
+    <text x="260" y="28" text-anchor="middle" fill="#9a5b32" font-size="13" font-weight="700" font-family="system-ui">EUKARYOTIC CELL · CLICK TO EXPLORE</text>
+    <ellipse class="org-hit" data-org="membrane" cx="${cx}" cy="${cy}" rx="200" ry="165" fill="#d8efe0" stroke="#2a8f55" stroke-width="3"/>
+    <ellipse class="org-hit" data-org="cyto" cx="${cx}" cy="${cy}" rx="185" ry="150" fill="#cfead8" stroke="none"/>
+    <ellipse class="org-hit" data-org="nucleus" cx="${cx-40}" cy="${cy-30}" rx="48" ry="42" fill="#b8d4e4" stroke="#3d6b8a" stroke-width="2.5"/>
+    <ellipse class="org-hit" data-org="nucleus" cx="${cx-40}" cy="${cy-30}" rx="16" ry="14" fill="#3d6b8a"/>
+    <text x="${cx-40}" y="${cy+30}" text-anchor="middle" fill="#3d6b8a" font-size="12" font-weight="700" font-family="system-ui">Nucleus</text>
+    <ellipse class="org-hit" data-org="mito" cx="${cx+90}" cy="${cy-55}" rx="32" ry="16" fill="#f3d9c0" stroke="#c47a3a" stroke-width="2"/>
+    <line x1="${cx+75}" y1="${cy-55}" x2="${cx+105}" y2="${cy-55}" stroke="#c47a3a" stroke-width="1"/>
+    <ellipse class="org-hit" data-org="mito" cx="${cx+110}" cy="${cy+25}" rx="30" ry="15" fill="#f3d9c0" stroke="#c47a3a" stroke-width="2"/>
+    <ellipse class="org-hit" data-org="mito" cx="${cx-110}" cy="${cy+60}" rx="28" ry="14" fill="#f3d9c0" stroke="#c47a3a" stroke-width="2"/>
+    <text x="${cx+90}" y="${cy-78}" text-anchor="middle" fill="#c47a3a" font-size="11" font-weight="700" font-family="system-ui">Mito</text>
+    <path class="org-hit" data-org="er" d="M${cx-130} ${cy+5} Q${cx-100} ${cy-10} ${cx-70} ${cy+5} Q${cx-40} ${cy+20} ${cx-10} ${cy+5}" fill="none" stroke="#7a6a9a" stroke-width="3"/>
+    <text x="${cx-70}" y="${cy+40}" text-anchor="middle" fill="#7a6a9a" font-size="11" font-weight="700" font-family="system-ui">ER</text>
+    <path class="org-hit" data-org="golgi" d="M${cx+30} ${cy-100} Q${cx+55} ${cy-115} ${cx+80} ${cy-100}" fill="none" stroke="#a86b4a" stroke-width="2.5"/>
+    <path class="org-hit" data-org="golgi" d="M${cx+30} ${cy-90} Q${cx+55} ${cy-105} ${cx+80} ${cy-90}" fill="none" stroke="#a86b4a" stroke-width="2.5"/>
+    <path class="org-hit" data-org="golgi" d="M${cx+30} ${cy-80} Q${cx+55} ${cy-95} ${cx+80} ${cy-80}" fill="none" stroke="#a86b4a" stroke-width="2.5"/>
+    <text x="${cx+55}" y="${cy-122}" text-anchor="middle" fill="#a86b4a" font-size="11" font-weight="700" font-family="system-ui">Golgi</text>
+    <circle class="org-hit" data-org="ribo" cx="${cx-55}" cy="${cy+25}" r="6" fill="#2a8f55"/>
+    <circle class="org-hit" data-org="ribo" cx="${cx-40}" cy="${cy+45}" r="6" fill="#2a8f55"/>
+    <circle class="org-hit" data-org="ribo" cx="${cx+20}" cy="${cy+65}" r="6" fill="#2a8f55"/>
+    <circle class="org-hit" data-org="ribo" cx="${cx+60}" cy="${cy-5}" r="6" fill="#2a8f55"/>
+    <text x="${cx-50}" y="${cy+70}" text-anchor="middle" fill="#2a8f55" font-size="11" font-weight="700" font-family="system-ui">Ribo</text>
+    <ellipse class="org-hit" data-org="chloro" cx="${cx+20}" cy="${cy+95}" rx="38" ry="20" fill="#b8e0c0" stroke="#2f8f4a" stroke-width="2"/>
+    <text x="${cx+20}" y="${cy+130}" text-anchor="middle" fill="#2f8f4a" font-size="11" font-weight="700" font-family="system-ui">Chloroplast</text>
+  `;
+  svg.querySelectorAll(".org-hit").forEach(node => {
+    node.addEventListener("click", e => {
+      e.stopPropagation();
+      selectOrg(node.dataset.org);
+    });
+  });
+}
+
+function selectOrg(key) {
+  state.selectedOrg = key;
+  const data = ORGANELLES[key];
+  if (!data) return;
+  const [title, body] = data[state.lang] || data.ru;
+  const titleEl = document.getElementById("orgTitle");
+  const bodyEl = document.getElementById("orgBody");
+  if (titleEl) { titleEl.textContent = title; titleEl.style.color = data.color; }
+  if (bodyEl) { bodyEl.textContent = body; bodyEl.className = ""; }
+  document.querySelectorAll(".org-hit").forEach(n => {
+    n.classList.toggle("selected", n.dataset.org === key);
+  });
+}
+
+/* ========== Assistant ========== */
+function page_assistant(el) {
+  el.innerHTML = `
+    <p class="note">${t("assistant_hint")}</p>
+    <div style="font-size:11px;font-weight:700;color:var(--copper);margin-bottom:6px">${t("suggestions")}</div>
+    <div class="chips">
+      <div class="chip" data-q="${esc(t("sug1"))}">${esc(t("sug1"))}</div>
+      <div class="chip" data-q="${esc(t("sug2"))}">${esc(t("sug2"))}</div>
+      <div class="chip" data-q="${esc(t("sug3"))}">${esc(t("sug3"))}</div>
+    </div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-row">
+      <input type="text" id="chatInput" placeholder="${t("ask")}" />
+      <button class="btn primary" id="sendBtn">${t("send")}</button>
+    </div>`;
+  appendChat(t("ai_name"), t("ai_hello"));
+  document.querySelectorAll(".chip").forEach(c => {
+    c.onclick = () => {
+      document.getElementById("chatInput").value = c.dataset.q;
+      sendMessage();
+    };
+  });
+  document.getElementById("sendBtn").onclick = sendMessage;
+  document.getElementById("chatInput").onkeydown = e => { if (e.key === "Enter") sendMessage(); };
+}
+
+function appendChat(who, msg, muted) {
+  const log = document.getElementById("chatLog");
+  if (!log) return;
+  log.innerHTML += `<div class="chat-who">${esc(who).toUpperCase()}</div>
+    <div class="chat-msg ${muted?"chat-muted":""}">${esc(msg)}</div>`;
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const q = (input.value || "").trim();
+  if (!q) return;
+  input.value = "";
+  appendChat(t("you_label"), q);
+  appendChat(t("ai_name"), t("thinking"), true);
+  const log = document.getElementById("chatLog");
+  const answer = await askAI(q);
+  // replace last muted message
+  const msgs = log.querySelectorAll(".chat-msg");
+  if (msgs.length) {
+    const last = msgs[msgs.length - 1];
+    if (last.classList.contains("chat-muted")) {
+      last.classList.remove("chat-muted");
+      last.textContent = answer;
+      return;
+    }
+  }
+  appendChat(t("ai_name"), answer);
+}
+
+async function askAI(question) {
+  if (state.apiKey) {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + state.apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: "You are a careful biology study assistant for students. Be accurate. Answer in " + (state.lang==="en"?"English":state.lang==="kk"?"Kazakh":"Russian") + "." },
+            { role: "user", content: question }
+          ]
+        })
+      });
+      if (!res.ok) return t("api_error");
+      const data = await res.json();
+      return (data.choices && data.choices[0] && data.choices[0].message.content) || t("empty_ai");
+    } catch {
+      return t("net_error");
+    }
+  }
+  return localAnswer(question);
+}
+
+function localAnswer(question) {
+  const q = question.toLowerCase();
+  let hits = TERMS.filter(item => item[1].toLowerCase() && q.includes(item[1].toLowerCase()));
+  if (!hits.length) hits = TERMS.filter(item => item[1].toLowerCase().split(/\s+/).some(w => w.length > 2 && q.includes(w)));
+  if (hits.length) {
+    return hits.slice(0,3).map(([,term,def,ex]) => `${term}\n${def}\n${ex}`).join("\n\n") + "\n\n" + t("local_note");
+  }
+  const topics = [
+    [["фотосинтез","photosynthesis","хлорофилл"], "Фотосинтез — преобразование световой энергии в химическую. У растений идёт в хлоропластах, с выделением кислорода."],
+    [["днк","dna","ген","аллел"], "ДНК хранит наследственную информацию. Ген — участок ДНК. Аллели — варианты гена. Фенотип = генотип + среда."],
+    [["клетк","cell","митохонд","рибосом"], "Клетка — основная единица жизни. У эукариот есть ядро. Рибосомы синтезируют белок, митохондрии дают АТФ."],
+    [["гипотез","hypothesis","метод"], "Гипотеза: если изменить условие, то изменится измеряемый признак, потому что … Фиксируйте объект, измерения и контроль."],
+  ];
+  for (const [keys, text] of topics) {
+    if (keys.some(k => q.includes(k))) return text + "\n\n" + t("local_note");
+  }
+  return t("local_empty");
+}
+
+/* ========== Settings ========== */
+function page_settings(el) {
+  el.innerHTML = `
+    <div class="card settings-block">
+      <div class="section-title">${t("language")}</div>
+      <select id="langSelect" style="max-width:260px;margin-top:10px">
+        <option value="ru" ${state.lang==="ru"?"selected":""}>Русский</option>
+        <option value="en" ${state.lang==="en"?"selected":""}>English</option>
+        <option value="kk" ${state.lang==="kk"?"selected":""}>Қазақша</option>
+      </select>
+      <div class="mt"><button class="btn primary" id="applyLang">${t("apply")}</button></div>
+      <div class="section-title mt-lg">${t("api_key")}</div>
+      <input type="password" id="apiKeyInput" value="${esc(state.apiKey)}" style="margin-top:10px" />
+      <p class="note mt-sm">${t("key_hint")}</p>
+    </div>
+    <div class="card settings-block mt-lg">
+      <div class="section-title">${t("about")}</div>
+      <p class="muted mt-sm" style="white-space:pre-line">${t("about_text")}</p>
+    </div>`;
+  document.getElementById("applyLang").onclick = () => {
+    state.lang = document.getElementById("langSelect").value;
+    localStorage.setItem("bl_lang", state.lang);
+    showPage(state.page);
+  };
+  document.getElementById("apiKeyInput").oninput = e => { state.apiKey = e.target.value; };
+}
+
+/* ========== Utils ========== */
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+/* ========== Boot ========== */
+document.getElementById("menuBtn").addEventListener("click", toggleMenu);
+document.getElementById("sidebarBackdrop").addEventListener("click", closeMenu);
+renderNav();
+showPage("overview");
+</script>
+</body>
+</html>
